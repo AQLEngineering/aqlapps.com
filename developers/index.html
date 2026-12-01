@@ -11,7 +11,76 @@
 <button type="submit">Executar exemplo</button></form>
 <div id="sandbox-result" hidden><h3>Pedido simulado</h3><pre id="sandbox-request"></pre><h3>Resposta simulada</h3><pre id="sandbox-response" aria-live="polite"></pre></div>
 </section>
-<style>#sandbox-form{display:flex;flex-wrap:wrap;align-items:end;gap:12px}#sandbox-form label:not([hidden]){display:grid;gap:4px;font-size:14px;font-weight:600}#sandbox-form select,#sandbox-form input,#sandbox-form button{font:inherit;border:1px solid #a9bdc0;border-radius:7px;padding:8px;color:#142e36;background:white}#sandbox-form button{background:#09676c;color:white;border-color:#09676c}</style>
+<style>
+#sandbox-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 156px 112px;
+  align-items: end;
+  gap: 16px;
+  padding: 20px;
+  margin-top: 20px;
+  background: #f5f9f9;
+  border: 1px solid #d6e5e6;
+  border-radius: 12px;
+}
+#sandbox-form label:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+#sandbox-form select,
+#sandbox-form input,
+#sandbox-form button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  margin: 0;
+  border: 1px solid #a9bdc0;
+  border-radius: 8px;
+  padding: 0 12px;
+  font: 500 14px/normal Inter, system-ui, sans-serif;
+  color: #142e36;
+  background-color: white;
+}
+#sandbox-form select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2340656a' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+}
+#sandbox-form input::-webkit-date-and-time-value { text-align: left; }
+#sandbox-form :is(select, input, button):focus-visible {
+  outline: 3px solid #76cbce;
+  outline-offset: 3px;
+}
+#sandbox-form button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  width: auto;
+  padding: 0 20px;
+  border-color: #09676c;
+  background: #09676c;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+#sandbox-form button:hover { background: #075357; }
+@media (max-width: 700px) {
+  #sandbox-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 16px; }
+  #sandbox-form label:first-child { grid-column: 1 / -1; }
+  #sandbox-form button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sandbox-form button { transition: none; }
+}
+</style>
 <script defer src="./playground.js"></script>
 <section id="auth"><h2>Autenticação</h2><p>Peça à AQL uma chave para a sua clínica e indique os serviços e profissionais que pretende disponibilizar. Guarde a chave no servidor da integração. Nos exemplos, defina <code>AQL_KEY</code> com essa chave e <code>BASE</code> com o endereço abaixo.</p><pre>https://djeijlkqypvaznmlvtxe.supabase.co/functions/v1/server/health/v1</pre></section>
 <section id="services"><h2>Listar serviços</h2><strong>GET</strong> <code>/services</code><p>A resposta inclui a duração em minutos e os profissionais disponíveis por serviço. Use os identificadores devolvidos nas chamadas seguintes.</p><pre>curl "$BASE/services" -H "X-AQL-Key: $AQL_KEY"</pre><pre>{"services":[{"id":"svc1","name":"Fisioterapia","duration":45,
