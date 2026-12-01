@@ -17,5 +17,22 @@
   </head>
   <body>
     <div id="root"></div>
-  </body>
+  <script>
+if (location.pathname === "/") {
+  const updateFooter = () => {
+    const nav = document.querySelector(".aql-footer nav");
+    if (!nav) return;
+    if (!nav.querySelector('a[href="/developers/"]')) {
+      const link = document.createElement("a");
+      link.href = "/developers/";
+      link.textContent = "API para programadores";
+      nav.prepend(link);
+    }
+    observer.disconnect();
+  };
+  const observer = new MutationObserver(updateFooter);
+  observer.observe(document.getElementById("root"), {childList:true, subtree:true});
+  updateFooter();
+}
+</script></body>
 </html>
