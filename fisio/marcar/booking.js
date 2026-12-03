@@ -6,7 +6,32 @@ const el = id => document.getElementById(id);
 const form = document.querySelector("form");
 const sections = [...form.querySelectorAll("section")];
 const steps = [...document.querySelectorAll("ol li")];
-const demoServices = [{id:"demo",name:"Fisioterapia",duration:45,professionals:[{id:"ana",name:"Ana Silva"},{id:"rui",name:"Rui Costa"}]}];
+const ana = {id:"ana", name:"Ana Silva"};
+const rui = {id:"rui", name:"Rui Costa"};
+const ines = {id:"ines", name:"Inês Rocha"};
+const demoServices = [
+  {id:"fisio", name:"Fisioterapia", duration:45, professionals:[ana,rui]},
+  {id:"pos-op", name:"Reabilitação pós-operatória", duration:60, professionals:[rui]},
+  {id:"pelvica", name:"Fisioterapia pélvica", duration:50, professionals:[ines]},
+];
+const demoShifts = {
+  ana: {days:[1,2,3,4,5], start:540, end:720},
+  rui: {days:[1,3,4,5], start:840, end:1020},
+  ines: {days:[2,4,6], start:600, end:780},
+};
+function demoTimes({serviceId, professionalId, date}) {
+  const service = demoServices.find(item => item.id === serviceId);
+  if (!service?.professionals.some(person => person.id === professionalId)) return [];
+  const shift = demoShifts[professionalId];
+  if (!shift.days.includes(new Date(date+"T12:00:00Z").getUTCDay())) return [];
+  const now = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());
+  const times = [];
+  for (let minute = shift.start; minute + service.duration <= shift.end; minute += service.duration) {
+    const time = String(Math.floor(minute/60)).padStart(2,"0")+":"+String(minute%60).padStart(2,"0");
+    if (date+" "+time > now) times.push(time);
+  }
+  return times;
+}
 const today = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Lisbon"}).format(new Date());
 let services = [], step = 0, selectedTime = "", revision = 0, saving = false;
 if (/^#[0-9a-f]{6}$/i.test(accent)) {
@@ -48,7 +73,7 @@ async function loadTimes() {
   if(!el("date").value || !el("date").validity.valid){el("status").textContent="Escolha uma data a partir de hoje.";return}
   el("status").textContent="A consultar horários…";
   try {
-    const {times}=demo?{times:["09:00","10:30","14:00","16:00"]}:await request("availability",selection());
+    const {times}=demo?{times:demoTimes(selection())}:await request("availability",selection());
     if(current!==revision || step!==1)return;
     el("status").textContent=times.length?"":"Sem horários disponíveis. Escolha outro dia.";
     for(const time of times){const button=document.createElement("button");button.type="button";button.textContent=time;button.setAttribute("aria-pressed","false");
