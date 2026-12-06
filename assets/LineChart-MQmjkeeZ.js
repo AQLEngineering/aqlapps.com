@@ -1,0 +1,1 @@
+import{g as a,X as i,Y as s,f as r}from"./generateCategoricalChart-DHoOe0Vx.js";import{L as x}from"./Line-CiWooD6Z.js";var t=a({chartName:"LineChart",GraphicalChild:x,axisComponents:[{axisType:"xAxis",AxisComp:i},{axisType:"yAxis",AxisComp:s}],formatAxisMap:r});export{t as L};
