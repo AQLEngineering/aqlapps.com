@@ -1,7 +1,7 @@
 // AQL APPS - Universal Service Worker
-console.log('🔔 AQL Service Worker v2.1.3 loaded (Offline First)');
+console.log('🔔 AQL Service Worker v2.1.4 loaded (Offline First)');
 
-const VERSION = 'v2.1.3';
+const VERSION = 'v2.1.4';
 const APP_CACHE = `aql-fisio-app-${VERSION}`;
 const BODYCHART_CACHE = `aql-fisio-bodychart-${VERSION}`;
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest',
