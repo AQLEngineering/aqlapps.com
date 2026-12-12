@@ -1,0 +1,22 @@
+/* Scoped to the new activities; reuse the Abispa-te palette and controls. */
+.ab-game2 { margin-block: 0 1.5rem; min-width: 0; }
+.ab-game2 .ab-game2-intro { display: flex; align-items: flex-start; gap: .85rem; }
+.ab-game2 .ab-game2-symbol { width: 3rem; height: 3rem; min-width: 3rem; }
+.ab-game2 .ab-game2-level-list { padding-inline-start: 1.45rem; line-height: 1.75; }
+.ab-game2 .ab-game2-tally { margin-block: .35rem; }
+.ab-game2 .ab-activity-progress { margin-bottom: 1rem; }
+.ab-game2 h2 { overflow-wrap: anywhere; }
+.ab-game2 h2:focus { outline: none; }
+.ab-game2 .ab-button { min-width: 0; white-space: normal; text-align: start; overflow-wrap: anywhere; }
+.ab-game2 .ab-activity-options .ab-button[aria-pressed="true"] { border-color: var(--ab-navy)!important; box-shadow: inset 0 0 0 1px var(--ab-navy); }
+.ab-game2 .ab-activity-options .ab-button[data-correct="true"] { border-color: #6a9857!important; background: var(--ab-sage)!important; opacity: 1; }
+.ab-game2 .ab-activity-options .ab-button[disabled][aria-pressed="true"] { opacity: 1; }
+.ab-game2 .ab-reveal .ab-button, .ab-game2 .ab-game2-commit .ab-button-yellow { margin-top: .75rem; }
+.ab-game2 .ab-game2-result h2, .ab-game2 .ab-reveal h3 { margin-top: 0; }
+.ab-game2 .ab-game2-foot { margin-top: 1.4rem; }
+.ab-game2 .ab-game2-foot .ab-source { margin-top: .5rem!important; }
+.ab-game2 .ab-activity-options { min-width: 0; }
+@media (max-width: 440px) {
+  .ab-game2 .ab-activity-options .ab-button { width: 100%; }
+  .ab-game2 .ab-game2-intro { gap: .65rem; }
+}
