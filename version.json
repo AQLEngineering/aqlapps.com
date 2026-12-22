@@ -1,7 +1,7 @@
 {
-  "buildId": "2026-12-22T12:11:04.409Z",
+  "buildId": "2026-12-22T14:52:34.530Z",
   "apps": {
-    "fisio": "1.15.574",
+    "fisio": "1.15.575",
     "tasks": "1.0.2",
     "visionLab": "1.0.102"
   },
@@ -246,6 +246,17 @@
   "releases": {
     "fisio": [
       {
+        "version": "1.15.575",
+        "date": "22 dezembro 2026",
+        "title": "Catálogo comercial central",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "Preços, promoções, configuração modular e adesão com revisão explícita das condições."
+          }
+        ]
+      },
+      {
         "version": "1.15.574",
         "date": "22 dezembro 2026",
         "title": "Entrada do AQL Fisio",
@@ -467,29 +478,6 @@
           {
             "type": "Melhoria",
             "text": "Na demonstração, abra o ditado junto às Notas / SOAP e reveja o rascunho no registo sem substituir as notas existentes."
-          }
-        ]
-      },
-      {
-        "version": "1.15.534",
-        "date": "8 dezembro 2026",
-        "title": "Agenda, gestão e registo clínico",
-        "changes": [
-          {
-            "type": "Melhoria",
-            "text": "A nova marcação fica visível em tablet; a janela tem navegação por teclado e confirmação identificada."
-          },
-          {
-            "type": "Privacidade",
-            "text": "A lista de horários não mostra o motivo de outras marcações."
-          },
-          {
-            "type": "Melhoria",
-            "text": "A demonstração destaca os perfis e a LIA só abre automaticamente quando essa preferência está ativa."
-          },
-          {
-            "type": "Melhoria",
-            "text": "Estados separados para as marcações no website e no diretório, e ações mais claras no registo clínico."
           }
         ]
       }
