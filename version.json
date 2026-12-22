@@ -1,7 +1,7 @@
 {
-  "buildId": "2026-12-22T14:52:34.530Z",
+  "buildId": "2026-12-22T15:27:11.126Z",
   "apps": {
-    "fisio": "1.15.575",
+    "fisio": "1.15.576",
     "tasks": "1.0.2",
     "visionLab": "1.0.102"
   },
@@ -246,6 +246,17 @@
   "releases": {
     "fisio": [
       {
+        "version": "1.15.576",
+        "date": "22 dezembro 2026",
+        "title": "Simulação de plano em telemóvel",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "O configurador apresenta uma navegação adaptada aos ecrãs pequenos, sem comprimir a indicação do passo nem os botões."
+          }
+        ]
+      },
+      {
         "version": "1.15.575",
         "date": "22 dezembro 2026",
         "title": "Catálogo comercial central",
@@ -467,17 +478,6 @@
           {
             "type": "Correção",
             "text": "As ilustrações de exercícios voltam a carregar no Alfa."
-          }
-        ]
-      },
-      {
-        "version": "1.15.535",
-        "date": "8 dezembro 2026",
-        "title": "Atalho para o ditado com a LIA",
-        "changes": [
-          {
-            "type": "Melhoria",
-            "text": "Na demonstração, abra o ditado junto às Notas / SOAP e reveja o rascunho no registo sem substituir as notas existentes."
           }
         ]
       }
