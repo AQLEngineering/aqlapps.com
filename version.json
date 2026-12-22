@@ -1,30 +1,19 @@
 {
-  "buildId": "2026-12-20T11:17:49.974Z",
+  "buildId": "2026-12-22T12:11:04.409Z",
   "apps": {
-    "fisio": "1.15.573",
+    "fisio": "1.15.574",
     "tasks": "1.0.2",
     "visionLab": "1.0.102"
   },
   "fisioSpanishReleases": [
     {
-      "version": "1.15.573",
-      "date": "20 dezembro 2026",
-      "title": "Mover puntos del mapa corporal",
-      "changes": [
-        {
-          "type": "Melhoria",
-          "text": "Haz clic para editar o arrastra para mover un punto, con ratón o toque."
-        }
-      ]
-    },
-    {
       "version": "1.15.566",
       "date": "17 dezembro 2026",
-      "title": "Demostración de gestión",
+      "title": "Selección de cámara en AQL Move",
       "changes": [
         {
           "type": "Melhoria",
-          "text": "La demo pública permite probar la gestión sin usar créditos, dictado ni IA."
+          "text": "Usa el icono de cámara para elegir el dispositivo. Los detalles técnicos solo aparecen en las sesiones en la clínica."
         }
       ]
     },
@@ -257,13 +246,24 @@
   "releases": {
     "fisio": [
       {
+        "version": "1.15.574",
+        "date": "22 dezembro 2026",
+        "title": "Entrada do AQL Fisio",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "A entrada de clientes deixa de mostrar o acesso administrativo interno."
+          }
+        ]
+      },
+      {
         "version": "1.15.573",
         "date": "20 dezembro 2026",
         "title": "Mover pontos no mapa corporal",
         "changes": [
           {
             "type": "Melhoria",
-            "text": "Clica para editar ou arrasta para mover o ponto, com rato ou toque."
+            "text": "Um clique abre os detalhes. Arrastar move o ponto, com rato ou toque, sem abrir a edição."
           }
         ]
       },
@@ -490,28 +490,6 @@
           {
             "type": "Melhoria",
             "text": "Estados separados para as marcações no website e no diretório, e ações mais claras no registo clínico."
-          }
-        ]
-      },
-      {
-        "version": "1.15.533",
-        "date": "7 dezembro 2026",
-        "title": "Consentimento para campanhas",
-        "changes": [
-          {
-            "type": "Privacidade",
-            "text": "Adesão e revogação de SMS promocionais na ficha do utente."
-          }
-        ]
-      },
-      {
-        "version": "1.15.532",
-        "date": "7 dezembro 2026",
-        "title": "Campanhas por SMS",
-        "changes": [
-          {
-            "type": "Melhoria",
-            "text": "Criação e edição de rascunhos e consulta da oferta na demonstração."
           }
         ]
       }
